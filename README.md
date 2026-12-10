@@ -2,6 +2,8 @@
 
 > Learn how LLMs work by building one in your browser: turn text into numbers, train a tiny GPT from scratch, then chat with your own file through a real LLM. No installs.
 
+**Try it:** https://erajkhatiwada.github.io/llm-from-scratch-js/
+
 A hands-on site that teaches how large language models work by building one.
 Pick a text file, train a tiny GPT on it, written from scratch in plain JavaScript, and watch it learn.
 Then run a real open LLM in the browser and chat with your file.
