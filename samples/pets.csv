@@ -1,0 +1,31 @@
+name,species,breed,age_years,sex,color,good_with_kids,good_with_cats,adoption_fee_dollars,arrived,notes
+Biscuit,dog,beagle mix,3,male,tan and white,yes,no,150,2026-09-02,Loves long walks and howls at the mail carrier.
+Pickles,cat,domestic shorthair,2,female,black,yes,yes,80,2026-10-11,Very playful; chases paper balls for hours.
+Juniper,dog,border collie,5,female,black and white,yes,yes,175,2026-08-19,Needs lots of exercise and a big garden.
+Waffles,rabbit,lionhead,1,male,cream,yes,yes,40,2026-11-01,Shy at first; likes to be brushed.
+Captain,cat,maine coon,7,male,brown tabby,yes,no,60,2026-07-23,Gentle giant who prefers to be the only cat.
+Mochi,cat,siamese,4,female,seal point,no,yes,95,2026-10-30,Talks a lot and likes quiet homes without small children.
+Rocket,dog,greyhound,6,male,brindle,yes,yes,120,2026-06-14,Retired racer; sleeps about 18 hours a day.
+Clover,guinea pig,abyssinian,2,female,orange and white,yes,yes,25,2026-11-12,Must be adopted with her sister Daisy.
+Daisy,guinea pig,abyssinian,2,female,white,yes,yes,25,2026-11-12,Must be adopted with her sister Clover.
+Bruno,dog,boxer,4,male,fawn,yes,no,160,2026-09-27,Strong puller on the leash; going to training classes.
+Luna,cat,domestic longhair,1,female,grey,yes,yes,85,2026-11-05,Found as a kitten under the bakery on Bramble Lane.
+Tofu,dog,shih tzu,9,female,white and gold,yes,yes,90,2026-08-02,Senior dog; needs eye drops twice a day.
+Ziggy,bird,budgerigar,3,male,green and yellow,yes,no,30,2026-10-08,Can say hello and whistles a short tune.
+Pepper,cat,bengal,3,male,spotted brown,no,no,140,2026-09-15,Very energetic; best for experienced cat owners.
+Maple,dog,golden retriever,2,female,golden,yes,yes,200,2026-11-20,Friendly with everyone; knows sit stay and paw.
+Nugget,hamster,syrian,1,male,golden,yes,no,15,2026-11-25,Most active at night.
+Olive,cat,tortoiseshell,10,female,tortoiseshell,yes,yes,0,2026-05-30,Senior cat; adoption fee waived for seniors over 9.
+Bear,dog,newfoundland,5,male,black,yes,yes,220,2026-07-07,Loves swimming; drools a lot.
+Sprout,rabbit,dutch,3,female,black and white,yes,yes,40,2026-10-21,Litter trained and very calm.
+Ginger,cat,domestic shorthair,6,male,orange,yes,yes,70,2026-09-09,Lap cat who purrs loudly.
+Kiwi,bird,cockatiel,8,female,grey and yellow,yes,yes,55,2026-08-28,Likes to sit on shoulders.
+Duke,dog,german shepherd,3,male,black and tan,no,no,180,2026-10-03,Protective; needs a home without small children.
+Pumpkin,cat,domestic shorthair,1,male,orange,yes,yes,85,2026-11-18,Brother of Pistachio; very curious.
+Pistachio,cat,domestic shorthair,1,female,cream,yes,yes,85,2026-11-18,Shy but warms up quickly.
+Scout,dog,jack russell terrier,7,female,white and brown,no,no,110,2026-06-26,Escape artist; needs a tall fence.
+Fig,hedgehog,african pygmy,2,male,salt and pepper,no,yes,60,2026-10-16,Rolls into a ball when nervous.
+Pudding,dog,pug,8,male,fawn,yes,yes,130,2026-09-21,Snores; not good in hot weather.
+Hazel,cat,ragdoll,5,female,blue point,yes,yes,150,2026-08-11,Goes floppy when picked up.
+Tango,dog,labrador mix,1,male,chocolate,yes,yes,170,2026-11-27,Still a puppy at heart; chews shoes.
+Basil,rabbit,netherland dwarf,4,male,grey,no,yes,40,2026-07-31,Small and nervous; best for a quiet adult home.

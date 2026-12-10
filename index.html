@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LLM from scratch, in your browser</title>
+  <meta name="description" content="Build a tiny GPT from scratch on your own file, watch it learn, then run a real LLM and chat with your file. Everything runs in your browser.">
+  <link rel="canonical" href="https://erajkhatiwada.github.io/llm-from-scratch-js/">
+  <link rel="icon" href="img/icon.png" type="image/png" sizes="192x192">
+  <!-- the card shown when the link is shared in chats and on social sites -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LLM from scratch">
+  <meta property="og:url" content="https://erajkhatiwada.github.io/llm-from-scratch-js/">
+  <meta property="og:title" content="LLM from scratch, in your browser">
+  <meta property="og:description" content="Build a tiny GPT from scratch on your own file, watch it learn, then run a real LLM and chat with your file. Everything runs in your browser.">
+  <meta property="og:image" content="https://erajkhatiwada.github.io/llm-from-scratch-js/img/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Build a language model. See every step. The word hello becomes token ids, and a tiny GPT turns them into chances for the next character.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- tells search engines this is a free course -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "LLM from scratch, in your browser",
+    "description": "Build a tiny GPT from scratch on your own file, watch it learn, then run a real LLM and chat with your file. Everything runs in your browser.",
+    "url": "https://erajkhatiwada.github.io/llm-from-scratch-js/",
+    "image": "https://erajkhatiwada.github.io/llm-from-scratch-js/img/preview.png",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "educationalLevel": "Beginner",
+    "provider": { "@type": "Person", "name": "erajkhatiwada", "url": "https://github.com/erajkhatiwada" }
+  }
+  </script>
+  <!-- follow the system's light/dark setting unless the learner picked one; apply it before the page paints, so it never flashes -->
+  <script>
+    document.documentElement.dataset.js = ''; // JavaScript runs: hide the plain copy in <main> (css/style.css), the app replaces it
+    var savedTheme = null;
+    try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
+    if (savedTheme === 'dark' || (!savedTheme && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.dataset.theme = 'dark';
+    // the page width picked in the header's Width menu (js/width.js); Standard needs no attribute
+    var savedColumn = null;
+    try { savedColumn = localStorage.getItem('column'); } catch (e) {}
+    if (savedColumn === 'narrow' || savedColumn === 'wide') document.documentElement.dataset.column = savedColumn;
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" id="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Open the chapter menu" aria-expanded="false" aria-controls="sidebar">
+      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+    </button>
+    <a class="brand" href="#/" aria-label="LLM from scratch: overview"><span class="brand-mark" aria-hidden="true">a→1</span><span class="brand-name">LLM from scratch</span></a>
+    <span class="spacer"></span>
+    <div class="activity" id="activity"></div>
+    <div class="width-control" id="width-control"></div>
+    <button class="icon-button theme-toggle" id="theme-toggle" type="button"></button>
+    <a class="button icon-button github-link" id="github-link" href="https://github.com/erajkhatiwada/llm-from-scratch-js" target="_blank" rel="noopener" aria-label="Source code on GitHub (opens in a new tab)">
+      <svg class="icon icon-fill" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span class="github-label">GitHub</span>
+    </a>
+  </header>
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Course">
+      <div class="path" id="path"></div>
+      <nav id="nav" aria-label="Chapters"></nav>
+      <div class="workspace" id="workspace"></div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <!-- A plain copy of the overview, for search engines, link previews and anything else that doesn't run JavaScript.
+           js/app.js replaces it when it starts. Keep it in step with PARTS in js/app.js and each chapter's meta. -->
+      <div class="static-page">
+        <h1>LLM from scratch, in your browser</h1>
+        <p>Build a language model and see every step. Start with how text becomes numbers. Then train a tiny GPT on text you choose, watch it learn, and finish by chatting with your own file through a real LLM.</p>
+        <p>Everything runs on your device: your text is never uploaded. No installs or accounts.</p>
+        <noscript><p>This site needs JavaScript: it runs the language models right here in your browser.</p></noscript>
+
+        <h2>Part 1: Text becomes numbers</h2>
+        <p>How text turns into the numbers a model reads, and how a tokenizer cuts it into pieces. Works right away, no setup.</p>
+        <ol>
+          <li><a href="#/numbers">Characters become numbers</a>. Turn text into numbers by hand: the very first step of every LLM.</li>
+          <li><a href="#/tokenizers">How tokenizers work</a>. See why LLMs cut text into word pieces, then build a tokenizer yourself.</li>
+          <li><a href="#/data">Your text, as numbers</a>. Pick the text your model will learn from, and see it the way the model will.</li>
+        </ol>
+
+        <h2>Part 2: Build a tiny GPT</h2>
+        <p>Build your own small GPT, train it on text you choose, look inside it and let it write.</p>
+        <ol start="4">
+          <li><a href="#/game">You are a language model</a>. Play the one game every language model plays: guess what comes next.</li>
+          <li><a href="#/counting">The counting model</a>. Build the simplest possible language model, with nothing but counting.</li>
+          <li><a href="#/learning">How learning works</a>. Watch a model learn by trial and error instead of counting.</li>
+          <li><a href="#/transformer">Attention: looking further back</a>. Give the model a memory longer than one character, with attention.</li>
+          <li><a href="#/machine">The whole machine</a>. Put your GPT together block by block, then choose its size.</li>
+          <li><a href="#/training">Training your GPT</a>. Press Start and watch your GPT learn your text, one step at a time.</li>
+          <li><a href="#/inside">Look inside your GPT</a>. Open up your trained GPT and see what it pays attention to.</li>
+          <li><a href="#/generate">Let it write</a>. Let your GPT write, and catch it whenever it copies your file.</li>
+        </ol>
+
+        <h2>Part 3: A real LLM in your browser</h2>
+        <p>Download a real open model, pick its next tokens yourself, and see what a chat looks like to it.</p>
+        <ol start="12">
+          <li><a href="#/download">Meet a real LLM</a>. Download a real LLM into your browser and compare it with yours.</li>
+          <li><a href="#/sampler">You are the sampler</a>. Pick a real LLM's next token yourself, one at a time.</li>
+          <li><a href="#/chat">Chat is just text</a>. See what a chat with a chatbot really looks like to the model.</li>
+        </ol>
+
+        <h2>Part 4: Chat with your file</h2>
+        <p>Find the right parts of your file by meaning, and let a real LLM answer from them.</p>
+        <ol start="15">
+          <li><a href="#/embed">Chunks and embeddings</a>. Split your file into chunks and find them by meaning, not keywords.</li>
+          <li><a href="#/ask">Ask your file</a>. Ask questions about your file and see the exact prompt the LLM gets.</li>
+        </ol>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
